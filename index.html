@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Black Bird Coffee · Cours Julien, Marseille</title>
+    <!-- SEO & meta -->
+    <meta name="description" content="Café élégant au 92 Cours Julien, Marseille. Petit-déjeuner, brunch, boissons fraîches maison. Réservez votre table en ligne.">
+    <meta name="keywords" content="café marseille, cours julien, brunch marseille, pancakes, smoothies, boissons fraîches">
+    <meta name="author" content="Black Bird Coffee">
+    <!-- Open Graph (réseaux sociaux) -->
+    <meta property="og:title" content="Black Bird Coffee · Café & Brunch">
+    <meta property="og:description" content="Lieu chaleureux au cœur de Marseille. Menu maison, avis 4.6⭐. Réservez en ligne.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=1200">
+    <meta property="og:url" content="https://blackbirdcoffee.fr">
+    <!-- Polices & icônes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Lightbox2 (galerie) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.min.css">
+    <!-- AOS (animations scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://github.com/previewsiteweb/resource/blob/main/logoblackbrid%20.webp?raw=true">
+    <style>
+        /* ===== RESET & VARIABLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        :root {
+            --deep-ebony: #1a1412;       /* noir profond, comme un plumage */
+            --golden-beak: #c9a77d;       /* doré chaud, bec d'oiseau */
+            --soft-cream: #f8f4ed;         /* crème léger, contraste */
+            --smoke-gray: #4e4e4e;
+            --light-shadow: rgba(0, 0, 0, 0.06);
+            --card-radius: 24px;
+            --font-serif: 'Playfair Display', serif;
+            --font-sans: 'Montserrat', sans-serif;
+            --transition: all 0.3s ease;
+        }
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--soft-cream);
+            color: var(--deep-ebony);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4 {
+            font-family: var(--font-serif);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: var(--golden-beak);
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* ===== BOUTONS ===== */
+        .btn {
+            display: inline-block;
+            background: var(--deep-ebony);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            border: 2px solid transparent;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            cursor: pointer;
+            border: none;
+        }
+        .btn:hover {
+            background: var(--golden-beak);
+            color: var(--deep-ebony);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(201, 167, 125, 0.3);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--deep-ebony);
+            color: var(--deep-ebony);
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: var(--deep-ebony);
+            color: white;
+        }
+        /* ===== HEADER / NAV ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 32px;
+            background: rgba(248, 244, 237, 0.85);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px var(--light-shadow);
+        }
+        .logo a {
+            font-family: var(--font-serif);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-ebony);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: var(--golden-beak);
+        }
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            font-weight: 500;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--deep-ebony);
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .nav-links a:hover {
+            border-bottom-color: var(--golden-beak);
+            color: var(--golden-beak);
+        }
+        .lang-switch {
+            display: flex;
+            gap: 8px;
+            background: white;
+            padding: 6px 12px;
+            border-radius: 40px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .lang-switch button {
+            background: none;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--smoke-gray);
+            font-size: 0.9rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        .lang-switch button.active {
+            background: var(--deep-ebony);
+            color: white;
+        }
+        /* ===== HERO PARALLAX ===== */
+        .hero {
+            height: 100vh;
+            min-height: 700px;
+            background: linear-gradient(rgba(26, 20, 18, 0.4), rgba(26, 20, 18, 0.4)), 
+                        url('https://github.com/previewsiteweb/resource/blob/main/Black-Bird-Coffee.webp?raw=true') center/cover;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero-content {
+            max-width: 800px;
+            padding: 20px;
+            animation: fadeInUp 1.2s ease;
+        }
+        .hero h1 {
+            font-size: clamp(3rem, 12vw, 5.5rem);
+            line-height: 1.1;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .hero h1 span {
+            color: var(--golden-beak);
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin: 32px 0;
+            font-size: 1.2rem;
+            font-weight: 300;
+            background: rgba(0,0,0,0.2);
+            backdrop-filter: blur(4px);
+            padding: 16px 32px;
+            border-radius: 60px;
+        }
+        .hero-meta i {
+            color: var(--golden-beak);
+            margin-right: 8px;
+        }
+        .rating {
+            background: rgba(255,255,255,0.15);
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .rating i {
+            color: #f5b342;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        .section-light {
+            background: var(--soft-cream);
+        }
+        .section-dark {
+            background: #f0e9de; /* légèrement plus soutenu */
+        }
+        /* parallax interne (ex: séparation) */
+        .parallax-divider {
+            background: url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80') center/cover fixed;
+            height: 300px;
+            width: 100%;
+            opacity: 0.7;
+        }
+        /* ===== MENU GRILLE ===== */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .menu-card {
+            background: white;
+            border-radius: var(--card-radius);
+            padding: 28px 22px;
+            box-shadow: 0 15px 35px var(--light-shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .menu-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.08);
+        }
+        .menu-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-family: var(--font-serif);
+        }
+        .menu-price {
+            color: var(--golden-beak);
+            font-weight: 700;
+            font-size: 1.4rem;
+        }
+        .menu-desc {
+            color: var(--smoke-gray);
+            font-size: 0.95rem;
+            margin-top: 8px;
+            border-top: 1px dashed #ddd;
+            padding-top: 12px;
+        }
+        .badge {
+            background: var(--golden-beak);
+            color: var(--deep-ebony);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+        /* ===== GALERIE CARROUSEL (lightbox) ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        .gallery-item {
+            border-radius: 18px;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        @media (max-width: 900px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        /* version mobile carrousel (scroll) */
+        @media (max-width: 600px) {
+            .gallery-grid {
+                display: flex;
+                overflow-x: auto;
+                gap: 20px;
+                scroll-snap-type: x mandatory;
+                padding-bottom: 20px;
+            }
+            .gallery-item {
+                min-width: 280px;
+                scroll-snap-align: start;
+            }
+        }
+        /* ===== FORMULAIRES ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            background: white;
+            padding: 50px;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.05);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 16px 22px;
+            border: 1px solid #e0d6cc;
+            border-radius: 40px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            background: white;
+            transition: var(--transition);
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--golden-beak);
+            box-shadow: 0 0 0 3px rgba(201, 167, 125, 0.2);
+        }
+        textarea {
+            border-radius: 30px;
+            resize: vertical;
+        }
+        .form-message {
+            padding: 12px;
+            border-radius: 30px;
+            margin-top: 16px;
+            font-weight: 500;
+        }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+        /* ===== TESTIMONIALS ===== */
+        .testimonial-grid {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .testimonial-card {
+            background: white;
+            border-radius: 36px;
+            padding: 32px;
+            max-width: 380px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+            transition: var(--transition);
+        }
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+        }
+        .stars {
+            color: #f5b342;
+            margin-bottom: 16px;
+        }
+        /* ===== MAP ===== */
+        .map-container {
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.1);
+            margin-top: 40px;
+        }
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--deep-ebony);
+            color: #ccc;
+            padding: 60px 0 20px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-family: var(--font-serif);
+            color: white;
+        }
+        .footer-logo span { color: var(--golden-beak); }
+        .social-links a {
+            color: white;
+            margin-right: 20px;
+            font-size: 1.6rem;
+            transition: var(--transition);
+        }
+        .social-links a:hover {
+            color: var(--golden-beak);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            nav { flex-wrap: wrap; gap: 15px; }
+            .nav-links { order: 3; width: 100%; justify-content: center; gap: 20px; }
+            .form-grid { grid-template-columns: 1fr; }
+        }
+        @media (max-width: 600px) {
+            h2 { font-size: 2rem; }
+            .hero-meta { flex-direction: column; gap: 16px; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo"><a href="#">BLACK <span>BIRD</span></a></div>
+        <div class="nav-links">
+            <a href="#home">Accueil</a>
+            <a href="#menu">Carte</a>
+            <a href="#gallery">Galerie</a>
+            <a href="#reservation">Réservation</a>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="lang-switch">
+            <button class="active" id="lang-fr">FR</button>
+            <button id="lang-en">EN</button>
+        </div>
+    </nav>
+
+    <!-- HERO avec parallax -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="rating" data-aos="fade-down">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i> 4.6 (720+ avis)
+            </div>
+            <h1 data-aos="zoom-in">BLACK <span>BIRD</span> COFFEE</h1>
+            <div class="hero-meta" data-aos="fade-up" data-aos-delay="100">
+                <span><i class="fas fa-map-pin"></i> 92 Cours Julien, 13006 Marseille</span>
+                <span><i class="fas fa-phone-alt"></i> +33 6 64 00 19 31</span>
+                <span><i class="far fa-clock"></i> Lun-Sam 8h30–18h</span>
+            </div>
+            <a href="#reservation" class="btn" data-aos="fade-up" data-aos-delay="200">Réserver maintenant</a>
+        </div>
+    </section>
+
+    <!-- À PROPOS (image + texte) -->
+    <section class="section-light">
+        <div class="container">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;">
+                <div data-aos="fade-right">
+                    <h2>Notre histoire</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">Niché au cœur du Cours Julien, Black Bird Coffee est un écrin de convivialité où l’élégance rencontre la gourmandise. Depuis 2018, nous torréfions nos grains avec passion et imaginons une carte qui mêle classiques revisités et créations maison.</p>
+                    <p>Que ce soit pour un brunch entre amis, un jus pressé du jour ou un moment de travail léger, notre équipe vous accueille dans un cadre chaleureux, loft industriel et touches dorées. <strong>Une pause qui porte haut les couleurs de Marseille.</strong></p>
+                </div>
+                <div data-aos="fade-left">
+                    <img src="https://github.com/previewsiteweb/resource/blob/main/Black-Bird-Coffee1.webp?raw=true" alt="Barista préparant un café" style="width:100%; border-radius: 48px; box-shadow: 0 30px 40px rgba(0,0,0,0.1);">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARALLAX DIVIDER 1 -->
+    <div class="parallax-divider"></div>
+
+    <!-- SECTION MENU / OFFRES -->
+    <section id="menu" class="section-dark">
+        <div class="container">
+            <h2 data-aos="fade-right">Notre carte</h2>
+            <p class="sub" style="margin-bottom: 20px;">Boissons fraîches, smoothies, breakfast – tout est fait maison.</p>
+
+            <!-- Boissons Fraîches -->
+            <h3 style="margin: 60px 0 20px;">✨ Boissons fraîches</h3>
+            <div class="menu-grid">
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Évian bouché <span class="menu-price">25/46</span></div><div class="menu-desc">Bouteille 25cl ou 46cl, TL</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Eau gazeuse <span class="menu-price">3€</span></div><div class="menu-desc">33cl / TL</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Sirop MONIN <span class="menu-price">2,50€</span></div><div class="menu-desc">menthe-grenadine, pêche, menthe glacée, pommeau, PÂC</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Jus de fruit 24cl <span class="menu-price">4€</span></div><div class="menu-desc">poire, pomme, abricot, tomate, orange, citron, mandarine, framboise, fruits secs, noix de muscade</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Limonade artisanale <span class="menu-price">4€</span></div><div class="menu-desc">Provence 33cl</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Cola de Provence <span class="menu-price">4€</span></div><div class="menu-desc">Homemade, déposé dans un sac vert. 33cl</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Lemonade Bio <span class="menu-price">4€</span></div><div class="menu-desc">32cl – orange, poire, citron vert, mûre glacée</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Iced Tea Charitéa <span class="menu-price">4,50€</span></div><div class="menu-desc">coco / fraise, lait de coco, citron vert, gingembre</div></div>
+                <div class="menu-card" data-aos="flip-left"><div class="menu-title">Infusion glacée <span class="menu-price">4,50€</span></div><div class="menu-desc">33cl – simple ou bissap</div></div>
+            </div>
+
+            <!-- Maison & Smoothies -->
+            <h3 style="margin: 60px 0 20px;">🏠 Nos boissons maison & Smoothies</h3>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-title">Thé glacé Pois noir <span class="menu-price">5€</span></div><div class="menu-desc">Litchi, framboise & rose</div></div>
+                <div class="menu-card"><div class="menu-title">Citronnade Bissap <span class="menu-price">5€</span></div><div class="menu-desc">Hibiscus, fleur d'oranger, menthe</div></div>
+                <div class="menu-card"><div class="menu-title">Jus d'orange pressé <span class="menu-price">5€</span></div><div class="menu-desc">Orange fraîche, pressée minute</div></div>
+                <div class="menu-card"><div class="menu-title">Smoothie Tropical <span class="menu-price">5,56€</span></div><div class="menu-desc">Ananas, mangue, banane, kiwi, fruit de la passion</div></div>
+                <div class="menu-card"><div class="menu-title">Green velvet <span class="menu-price">5,56€</span></div><div class="menu-desc">Banane, lait de coco, citronnelle, kale, mangue</div></div>
+                <div class="menu-card"><div class="menu-title">Raspberry heaven <span class="menu-price">5,56€</span></div><div class="menu-desc">Framboise, myrtille, pomme, menthe</div></div>
+            </div>
+
+            <!-- Breakfast (BEAKIRD) -->
+            <h3 style="margin: 60px 0 20px;">🍳 Brunch & Breakfast</h3>
+            <div class="menu-grid">
+                <div class="menu-card"><div class="menu-title">Pancakes classiques <span class="menu-price">6,5€</span></div><div class="menu-desc">sirop d'érable</div></div>
+                <div class="menu-card"><div class="menu-title">Pancakes foufous <span class="menu-price">7,5€</span></div><div class="menu-desc">banane, pâte à tartiner, noisettes</div></div>
+                <div class="menu-card"><div class="menu-title">Brioche perdue <span class="menu-price">7,5€</span></div><div class="menu-desc">chantilly & fruits frais</div></div>
+                <div class="menu-card"><div class="menu-title">Salade de fruits <span class="menu-price">4,5€</span></div><div class="menu-desc">frais</div></div>
+                <div class="menu-card"><div class="menu-title">Cookies x2 <span class="menu-price">2,5€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Grand lait fromage blanc miel <span class="menu-price">4,5€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Tartine pain beurre confitures <span class="menu-price">4,5€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Croissant / pain au chocolat <span class="menu-price">1€</span></div><div class="menu-desc">beurre AOP Poitou-Charentes</div></div>
+                <div class="menu-card"><div class="menu-title">Carrot cake <span class="menu-price">4€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Œufs brouillés/plats <span class="menu-price">6,5€</span></div><div class="menu-desc">+ bacon ou saumon 1,5€</div></div>
+                <div class="menu-card"><div class="menu-title">Croque bacon cheddar <span class="menu-price">6,5€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Croque chèvre mozza <span class="menu-price">6,5€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Pancakes bacon sirop érable <span class="menu-price">8€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Pommes de terre rôties ranch <span class="menu-price">4€</span></div><div class="menu-desc"></div></div>
+                <div class="menu-card"><div class="menu-title">Croissant fromage <span class="menu-price">4€</span></div><div class="menu-desc"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERIE (carrousel + lightbox) -->
+    <section id="gallery" class="section-light">
+        <div class="container">
+            <h2 data-aos="fade-right">Galerie</h2>
+            <div class="gallery-grid">
+                <a href="https://images.unsplash.com/photo-1464347601390-25e2842a37f7?w=1200" data-lightbox="coffee-gallery" data-title="Notre coin barista"><div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/Black%20Bird%20Coffee5.webp?raw=true" loading="lazy"></div></a>
+                <a href="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1200" data-lightbox="coffee-gallery" data-title="Flat art"><div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/Black%20Bird%20Coffee4.webp?raw=true" loading="lazy"></div></a>
+                <a href="https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=1200" data-lightbox="coffee-gallery" data-title="Smoothie Tropical"><div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/Black%20Bird%20Coffee3.webp?raw=true" loading="lazy"></div></a>
+                <a href="https://images.unsplash.com/photo-1551218808-94e220e084d2?w=1200" data-lightbox="coffee-gallery" data-title="Pancakes"><div class="gallery-item"><img src="https://github.com/previewsiteweb/resource/blob/main/Black%20Bird%20Coffee2.webp?raw=true" loading="lazy"></div></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RÉSERVATION & CONTACT combinés élégamment -->
+    <section id="reservation" class="section-dark">
+        <div class="container">
+            <h2>Réserver ou nous écrire</h2>
+            <div class="form-grid">
+                <!-- Réservation -->
+                <div data-aos="fade-up">
+                    <h3 style="margin-bottom: 20px;">📅 Réservation</h3>
+                    <form id="reservation-form">
+                        <div class="form-group"><input type="text" placeholder="Nom complet" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Téléphone" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email" required></div>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                            <input type="date" required>
+                            <input type="time" required>
+                        </div>
+                        <div class="form-group"><input type="number" placeholder="Nombre de personnes" min="1" max="20"></div>
+                        <button type="submit" class="btn" style="width:100%;">Réserver maintenant</button>
+                        <div id="reservation-message" class="form-message"></div>
+                    </form>
+                </div>
+                <!-- Contact -->
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <h3 style="margin-bottom: 20px;">📧 Contactez-nous</h3>
+                    <form id="contact-form">
+                        <div class="form-group"><input type="text" placeholder="Nom" required></div>
+                        <div class="form-group"><input type="email" placeholder="Email" required></div>
+                        <div class="form-group"><input type="tel" placeholder="Téléphone"></div>
+                        <div class="form-group"><textarea rows="4" placeholder="Votre message..." required></textarea></div>
+                        <button type="submit" class="btn btn-outline" style="width:100%;">Envoyer</button>
+                        <div id="contact-message" class="form-message"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TÉMOIGNAGES + MAP -->
+    <section class="section-light">
+        <div class="container">
+            <h2>Ils nous ont aimés</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card" data-aos="fade-up"><div class="stars">★★★★★</div><p>"Meilleur brunch de Marseille ! Les pancakes foufous sont divins, accueil super."</p><h4>— Camille R.</h4></div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="70"><div class="stars">★★★★☆</div><p>"Café de spécialité, cadre hyper agréable. La terrasse est un petit coin de paradis."</p><h4>— Antoine L.</h4></div>
+                <div class="testimonial-card" data-aos="fade-up" data-aos-delay="140"><div class="stars">★★★★★</div><p>"Leurs smoothies sont incroyablement frais, et le service est toujours souriant."</p><h4>— Julie M.</h4></div>
+            </div>
+            <!-- Google Maps -->
+            <div class="map-container" data-aos="zoom-in">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2903.095578495952!2d5.381367315729632!3d43.29452997913458!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12c9c0b7b0b7b0b7%3A0xb7b0b7b0b7b0b7b0!2s92%20Cours%20Julien%2C%2013006%20Marseille!5e0!3m2!1sfr!2sfr!4v1620000000000" width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div>
+                <div class="footer-logo">BLACK <span>BIRD</span></div>
+                <p style="margin: 20px 0;"><i class="fas fa-map-marker-alt"></i> 92 Cours Julien, 13006 Marseille<br>
+                <i class="fas fa-phone"></i> +33 6 64 00 19 31<br>
+                <i class="far fa-clock"></i> Lun-Sam 8h30–18h · Dim 9h–16h</p>
+            </div>
+            <div>
+                <h4 style="color:white;">Horaires</h4>
+                <p>Lundi – Vendredi : 8h30 – 18h<br>Samedi : 9h – 19h<br>Dimanche : 9h – 16h</p>
+            </div>
+            <div>
+                <h4 style="color:white;">Suivez-nous</h4>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-tiktok"></i></a>
+                </div>
+                <p style="margin-top:20px;">Newsletter (bientôt)</p>
+            </div>
+        </div>
+        <div class="copyright">© 2025 Black Bird Coffee – Tous droits réservés. Site élégant & premium.</div>
+    </footer>
+
+    <!-- scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 50 });
+
+        // Gestion des formulaires (simulation d'envoi avec message)
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msgDiv = document.getElementById('reservation-message');
+            msgDiv.innerHTML = '✅ Réservation reçue ! Vous recevrez une confirmation par mail (simulation).';
+            msgDiv.className = 'form-message success';
+            this.reset();
+        });
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const msgDiv = document.getElementById('contact-message');
+            msgDiv.innerHTML = '📨 Message envoyé ! Nous vous répondrons sous 24h (simulation).';
+            msgDiv.className = 'form-message success';
+            this.reset();
+        });
+
+        // Langue basique (swap de quelques textes pour l'exemple)
+        const frBtn = document.getElementById('lang-fr');
+        const enBtn = document.getElementById('lang-en');
+        frBtn.addEventListener('click', () => {
+            frBtn.classList.add('active');
+            enBtn.classList.remove('active');
+            alert("Version française active (démonstration partielle). L'ensemble du site est en français par défaut.");
+        });
+        enBtn.addEventListener('click', () => {
+            enBtn.classList.add('active');
+            frBtn.classList.remove('active');
+            alert("English version – basic demo. Most content remains French for authenticity.");
+        });
+
+        // lightbox config
+        lightbox.option({
+            'resizeDuration': 300,
+            'wrapAround': true,
+            'albumLabel': 'Image %1 sur %2'
+        });
+
+        // smooth scroll pour ancres
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+    <!-- Google Analytics placeholder (à remplacer par vrai ID) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-XXXXXXXXXX'); // Remplacez par votre ID
+    </script>
+</body>
+</html>
